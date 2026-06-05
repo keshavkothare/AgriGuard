@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriGuard — Free AI Farm Platform for Every Indian Farmer</title>
+  <meta name="description" content="100% free for all Indian farmers. AI disease diagnosis, live IMD weather for all states, market prices, farm tools, govt schemes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="Style.css?v=3" />
+  <script src="https://unpkg.com/qr-scanner@1.4.2/qr-scanner.min.js"></script>
+</head>
+<body>
+
+<!-- ══ FREE BANNER ══ -->
+<div class="free-banner" id="free-banner">
+  <span>🎁</span>
+  <span>AgriGuard is <strong>100% free for all farmers</strong> — no registration, no credit card. Funded by CGIAR &amp; FAO.</span>
+  <button onclick="this.parentElement.style.display='none'" aria-label="Close">×</button>
+</div>
+
+<!-- ══ NAVIGATION ══ -->
+<nav class="ag-navbar" id="main-nav">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">🌿</div>
+    <span class="nav-logo-text">AgriGuard</span>
+  </a>
+  <ul class="ag-nav-links" id="nav-links-list">
+    <li><a href="#" onclick="showPage('diagnose')" data-page="diagnose">🔬 Diagnose</a></li>
+    <li><a href="#" onclick="showPage('weather')" data-page="weather">🌦️ Weather</a></li>
+    <li><a href="#" onclick="showPage('market')" data-page="market">📊 market Prices</a></li>
+    <li><a href="#" onclick="showPage('tools')" data-page="tools">🔧 Farm Tools</a></li>
+    <li><a href="#" onclick="showPage('iot')" data-page="iot">📡 IoT Devices</a></li>
+    <li><a href="#" onclick="showPage('schemes')" data-page="schemes">🏛️ Govt Schemes</a></li>
+  </ul>
+  <div class="nav-right-group">
+    <span class="nav-free-pill">✅ Free for Farmers</span>
+    <button class="btn-nav-cta" onclick="showPage('diagnose')">Start Free Scan</button>
+  </div>
+  <button class="ag-hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+     ══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="hero-bg-radial" aria-hidden="true"></div>
+    <div class="hero-bg-radial-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-free-badge">🌾 100% Free for Farmers — Always</div>
+        <div class="hero-badge">AI-Powered Agriculture Platform · India</div>
+        <h1 class="hero-title">Everything a<br><span>Farmer Needs.</span></h1>
+        <p class="hero-subtitle">AI crop disease detection, live IMD weather for every Indian state, real-time market prices, farm tools, and government scheme access — all in one free platform.</p>
+        <div class="hero-actions">
+          <button class="btn-primary-ag" onclick="showPage('diagnose')"><span>📷</span> Scan a Leaf — Free</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="stat-number">93<em>%</em></div><div class="stat-label">AI Accuracy</div></div>
+          <div class="hero-stat"><div class="stat-number">38</div><div class="stat-label">Diseases</div></div>
+          <div class="hero-stat"><div class="stat-number">500<em>+</em></div><div class="stat-label">Farm Products</div></div>
+          <div class="hero-stat"><div class="stat-number">₹0</div><div class="stat-label">Cost for Farmers</div></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone-shell">
+          <div class="phone-screen">
+            <div class="phone-leaf-bg"></div>
+            <div class="phone-leaf-img">🌿<div class="leaf-scan-line"></div></div>
+            <div class="phone-result">
+              <div class="phone-disease-card">
+                <div class="phone-disease-label">Top Diagnosis</div>
+                <div class="phone-disease-name">Early Blight</div>
+                <div class="confidence-bar-track"><div class="confidence-bar-fill"></div></div>
+                <div class="confidence-text">87% confidence · Alternaria solani</div>
+              </div>
+              <div class="phone-pills">
+                <div class="phone-pill">🧪 Chlorothalonil</div>
+                <div class="phone-pill green">💧 Reduce moisture</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick navigation cards -->
+  <section class="home-nav-section">
+    <div class="home-nav-grid">
+      <div class="home-nav-card" onclick="showPage('diagnose')">
+        <div class="hnc-icon">🔬</div>
+        <div class="hnc-title">Disease Scanner</div>
+        <div class="hnc-desc">AI diagnosis for 6 diseases across 4 crops. Free, instant, no login.</div>
+        <div class="hnc-cta">Scan Now →</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('weather')">
+        <div class="hnc-icon">🌦️</div>
+        <div class="hnc-title">Weather Forecast</div>
+        <div class="hnc-desc">Live IMD forecasts for all 28 states + UTs. Crop advisories + spray windows.</div>
+        <div class="hnc-cta">Check Weather →</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('iot')">
+        <div class="hnc-icon">📡</div>
+        <div class="hnc-title">IoT Devices</div>
+        <div class="hnc-desc">Connect sensors via WiFi for real-time monitoring of soil, temperature, and light.</div>
+        <div class="hnc-cta">Connect Now →</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('market')">
+        <div class="hnc-icon">📊</div>
+        <div class="hnc-title">Market Prices</div>
+        <div class="hnc-desc">Live APMC rates from data.gov.in. Know the best market to sell before you go.</div>
+        <div class="hnc-cta">Check Rates →</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('tools')">
+        <div class="hnc-icon">🔧</div>
+        <div class="hnc-title">Farm Tools</div>
+        <div class="hnc-desc">Crop calendar, soil checker, dose calculator, loan eligibility &amp; more.</div>
+        <div class="hnc-cta">Open Tools →</div>
+      </div>
+      <div class="home-nav-card" onclick="showPage('schemes')">
+        <div class="hnc-icon">🏛️</div>
+        <div class="hnc-title">Govt Schemes</div>
+        <div class="hnc-desc">PM-KISAN, PMFBY, KCC loans, free soil testing, subsidy checker.</div>
+        <div class="hnc-cta">Check Eligibility →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features strip -->
+  <section class="features-strip">
+    <div class="fs-inner">
+      <div class="feature-card-sm"><div class="fcs-icon green">🔬</div><div class="fcs-title">CNN Disease AI</div><p class="fcs-desc">EfficientNetV2 model trained on 87,000+ leaf images. Calibrated confidence scores.</p></div>
+      <div class="feature-card-sm"><div class="fcs-icon amber">🌦️</div><div class="fcs-title">IMD-Integrated Weather</div><p class="fcs-desc">Auto-correlates weather with disease risk. Smith Period alerts for blight-risk crops.</p></div>
+      <div class="feature-card-sm"><div class="fcs-icon amber">📡</div><div class="fcs-title">Offline-Ready</div><p class="fcs-desc">Last 20 diagnoses + 3-day weather cached locally. Works in low-connectivity villages.</p></div>
+    </div>
+  </section>
+
+  <!-- Pricing section on Home -->
+  <section class="pricing-section" id="pricing">
+    <div class="page-inner">
+      <div class="page-header text-center">
+        <div class="page-tag" style="justify-content:center">Transparent Pricing</div>
+        <h2 class="page-title">Farmers Always<br>Pay <span style="color:var(--gold)">₹0.</span></h2>
+        <p class="page-subtitle" style="margin:0 auto;text-align:center;">AgriGuard is funded by CGIAR, FAO, and institutional API subscriptions — so smallholder farmers never pay a single rupee.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card pricing-featured">
+          <div class="pricing-ribbon">🌾 For Farmers</div>
+          <div class="pricing-plan-name">Farmer</div>
+          <div class="pricing-price-row"><span class="pricing-amount">₹0</span><span class="pricing-period">Forever</span></div>
+          <div class="pricing-tagline">No credit card. No registration. No limits. Ever.</div>
+          <ul class="pricing-feature-list">
+            <li class="pf yes">✅ Unlimited disease scans</li>
+            <li class="pf yes">✅ Full treatment recommendations</li>
+            <li class="pf yes">✅ 7-day IMD weather forecast</li>
+            <li class="pf yes">✅ All India state + rural weather</li>
+            <li class="pf yes">✅ Live market price data</li>
+            <li class="pf yes">✅ Govt scheme eligibility checker</li>
+            <li class="pf yes">✅ All farm tools — free</li>
+            <li class="pf yes">✅ IoT sensor dashboard</li>
+            <li class="pf yes">✅ Scan history (90 days)</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-primary" onclick="showPage('diagnose')">Start Using — ₹0</button>
+          <div class="pricing-note">Supported by CGIAR &amp; FAO grants</div>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Officer / NGO</div>
+          <div class="pricing-price-row"><span class="pricing-amount">₹2,400</span><span class="pricing-period">/ month</span></div>
+          <div class="pricing-tagline">For extension officers and agricultural NGOs.</div>
+          <ul class="pricing-feature-list">
+            <li class="pf yes">✅ Everything in Farmer tier</li>
+            <li class="pf yes">✅ District disease incidence map</li>
+            <li class="pf yes">✅ Bulk uploads (500 scans/day)</li>
+            <li class="pf yes">✅ Regional weather dashboards</li>
+            <li class="pf yes">✅ Outbreak early-warning alerts</li>
+            <li class="pf yes">✅ PDF / CSV report export</li>
+            <li class="pf yes">✅ Team accounts (up to 10 users)</li>
+            <li class="pf no">— Research API access</li>
+            <li class="pf no">— Custom model fine-tuning</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-secondary" onclick="alert('Contact sales@agriguard.io')">Contact Sales</button>
+          <div class="pricing-note">NGO discounts available on request</div>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Researcher / Enterprise</div>
+          <div class="pricing-price-row"><span class="pricing-amount">₹12,400</span><span class="pricing-period">/ month</span></div>
+          <div class="pricing-tagline">For research institutions, insurers &amp; agri-fintech.</div>
+          <ul class="pricing-feature-list">
+            <li class="pf yes">✅ Everything in Officer tier</li>
+            <li class="pf yes">✅ Full REST API (10K req/hr)</li>
+            <li class="pf yes">✅ Anonymized dataset exports</li>
+            <li class="pf yes">✅ Historical weather data API</li>
+            <li class="pf yes">✅ Custom ML model fine-tuning</li>
+            <li class="pf yes">✅ Geospatial analytics export</li>
+            <li class="pf yes">✅ SLA: 99.9% uptime</li>
+            <li class="pf yes">✅ Dedicated account manager</li>
+            <li class="pf yes">✅ Smith Period weather API</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-secondary" onclick="alert('Contact api@agriguard.io')">Request Demo</button>
+          <div class="pricing-note">Academic pricing: 50% off with .edu/.ac.in email</div>
+        </div>
+      </div>
+      <div class="grant-row">
+        <div class="grant-label">Farmer access funded by</div>
+        <div class="grant-badges">
+          <div class="grant-badge">🌾 CGIAR</div>
+          <div class="grant-badge">🌍 FAO</div>
+          <div class="grant-badge">🇮🇳 ICAR</div>
+          <div class="grant-badge">🤝 USAID</div>
+          <div class="grant-badge">📚 GIZ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ag-footer">
+    <div class="page-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><div class="footer-logo-icon">🌿</div><span class="footer-logo-text">AgriGuard</span></div>
+          <p class="footer-tagline">Free AI disease detection, live IMD weather, market prices, farm tools and govt schemes for Indian farmers.</p>
+          <div class="footer-free-badge">🌾 100% Free for Farmers</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('diagnose')">Disease Scanner</a></li>
+            <li><a href="#" onclick="showPage('weather')">Weather Forecast</a></li>
+            <li><a href="#" onclick="showPage('market')">Market Prices</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Farm Tools</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('tools')">Crop Calendar</a></li>
+            <li><a href="#" onclick="showPage('tools')">Soil Health Checker</a></li>
+            <li><a href="#" onclick="showPage('tools')">Dose Calculator</a></li>
+            <li><a href="#" onclick="showPage('schemes')">Govt Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Grant Partners</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 AgriGuard Technologies · Free for Indian farmers, funded by CGIAR &amp; FAO</span>
+        <div class="footer-badges"><span class="footer-badge">GDPR</span><span class="footer-badge">SOC 2</span><span class="footer-badge">TLS 1.3</span><span class="footer-badge">v2.1</span></div>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: DIAGNOSE (Enhanced)
+     ══════════════════════════════════════════ -->
+<div id="page-diagnose" class="page">
+  <div class="page-hero diagnose-hero">
+    <div class="page-inner">
+      <div class="page-tag">Live Diagnosis — Always Free</div>
+      <h1 class="page-hero-title">Scan Your Crop,<br>Get Answers Instantly</h1>
+      <p class="page-hero-sub">Select your crop, upload a leaf photo — diagnosis in under 3 seconds. 7 crops · 29 diseases · ResNet-50 AI models. No login needed.</p>
+      <div class="diag-hero-stats">
+        <div class="dhs-item"><span class="dhs-num">7</span><span class="dhs-label">Crop Models</span></div>
+        <div class="dhs-item"><span class="dhs-num">29</span><span class="dhs-label">Diseases</span></div>
+        <div class="dhs-item"><span class="dhs-num">99%</span><span class="dhs-label">Accuracy</span></div>
+        <div class="dhs-item"><span class="dhs-num">&lt;3s</span><span class="dhs-label">Speed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-inner" style="padding-top:48px">
+    <div class="row g-4">
+      <!-- ── LEFT COLUMN: Crop Selection + Upload + Photo Tips ── -->
+      <div class="col-12 col-lg-5">
+        <div class="section-tag-sm">Select Crop</div>
+        <div class="crop-chips">
+          <div class="crop-chip active" onclick="selectCrop(this)">🍎 Apple</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🌽 Corn</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🍇 Grape</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🫑 Pepper</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🥔 Potato</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🍓 Strawberry</div>
+          <div class="crop-chip" onclick="selectCrop(this)">🍅 Tomato</div>
+        </div>
+        <div class="upload-zone" id="upload-zone"
+          onclick="document.getElementById('file-input').click()"
+          ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+          <div class="processing-overlay" id="processing-overlay">
+            <div class="spinner"></div>
+            <div class="processing-text">Analyzing leaf tissue…</div>
+            <div class="scanning-steps">
+              <div class="scan-step" id="step1">▸ Preprocessing image</div>
+              <div class="scan-step" id="step2">▸ Running ResNet-50 model</div>
+              <div class="scan-step" id="step3">▸ Calibrating confidence</div>
+              <div class="scan-step" id="step4">▸ Fetching recommendations</div>
+            </div>
+          </div>
+          <img id="preview-img" class="selected-image-preview" alt="Selected leaf" />
+          <div id="upload-default-content">
+            <div class="upload-icon">📷</div>
+            <div class="upload-title">Drop your leaf photo here</div>
+            <div class="upload-desc">Clear, close-up photo of the affected leaf</div>
+            <button class="btn-action" type="button">Choose Photo</button>
+          </div>
+          <div class="upload-formats">JPEG · PNG · WEBP · Max 20MB · Always Free</div>
+        </div>
+        <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(event)" />
+
+        <!-- Photo Tips Panel -->
+        <div class="photo-tips-panel">
+          <div class="photo-tips-header">
+            <span class="photo-tips-icon">💡</span>
+            <span class="photo-tips-title">Tips for Best Results</span>
+          </div>
+          <div class="photo-tips-grid">
+            <div class="photo-tip">
+              <div class="tip-icon">☀️</div>
+              <div class="tip-text">Use natural light, no flash</div>
+            </div>
+            <div class="photo-tip">
+              <div class="tip-icon">🔍</div>
+              <div class="tip-text">Close-up of single leaf</div>
+            </div>
+            <div class="photo-tip">
+              <div class="tip-icon">🎯</div>
+              <div class="tip-text">Focus on affected area</div>
+            </div>
+            <div class="photo-tip">
+              <div class="tip-icon">🖼️</div>
+              <div class="tip-text">Plain background preferred</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scan History -->
+        <div class="scan-history-panel" id="scan-history-panel" style="display:none">
+          <div class="section-tag-sm" style="margin-top:24px">Recent Scans</div>
+          <div class="scan-history-list" id="scan-history-list"></div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT COLUMN: Results ── -->
+      <div class="col-12 col-lg-7">
+        <div class="result-panel" id="result-panel" style="display: none;">
+
+          <!-- Result Header with Confidence Gauge -->
+          <div class="result-header-enhanced">
+            <div class="result-left-info">
+              <div class="result-icon-large" id="result-icon">🍅</div>
+              <div class="result-title-area">
+                <div class="result-disease" id="result-disease">Early Blight</div>
+                <div class="result-crop-tag" id="result-crop">Tomato · Alternaria solani</div>
+                <div class="result-model-tag" id="result-model-tag">ResNet-50 · Crop-specific model</div>
+              </div>
+            </div>
+            <div class="confidence-gauge-wrap" style="display: none;">
+              <svg class="confidence-gauge" viewBox="0 0 120 120" id="confidence-gauge-svg">
+                <circle class="gauge-bg" cx="60" cy="60" r="52" />
+                <circle class="gauge-fill" cx="60" cy="60" r="52" id="gauge-fill" />
+                <text class="gauge-text" x="60" y="56" id="gauge-text">87%</text>
+                <text class="gauge-label" x="60" y="72">confidence</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="result-body">
+
+
+            <!-- Low Confidence Warning -->
+            <div class="confidence-warning" id="confidence-warning" style="display:none"></div>
+
+            <!-- Severity Bar -->
+            <div class="severity-indicator moderate" id="severity-row">
+              <div class="severity-dot"></div>
+              <div class="severity-text">MODERATE SEVERITY</div>
+              <div class="severity-desc">Act within 3–5 days</div>
+            </div>
+
+            <!-- Top-5 Predictions Chart -->
+            <div class="top5-panel" id="top5-panel" style="display:none">
+              <div class="result-section-title">🏆 All Predictions</div>
+              <div class="top5-chart" id="top5-chart"></div>
+            </div>
+
+            <!-- Disease Info Card -->
+            <div class="disease-info-card" id="disease-info-card" style="display:none">
+              <div class="result-section-title">🔬 Disease Information</div>
+              <div class="disease-info-grid">
+                <div class="disease-info-item">
+                  <div class="dii-label">Pathogen</div>
+                  <div class="dii-value" id="info-pathogen">—</div>
+                </div>
+                <div class="disease-info-item">
+                  <div class="dii-label">Type</div>
+                  <div class="dii-value" id="info-type">—</div>
+                </div>
+                <div class="disease-info-item">
+                  <div class="dii-label">Spread</div>
+                  <div class="dii-value" id="info-spread">—</div>
+                </div>
+                <div class="disease-info-item">
+                  <div class="dii-label">Season</div>
+                  <div class="dii-value" id="info-season">—</div>
+                </div>
+              </div>
+            </div>
+
+
+
+            <!-- Treatment Protocol -->
+            <div class="result-section-title">💊 Treatment Protocol</div>
+            <div id="treatment-list">
+              <div class="treatment-item"><div class="treatment-dot"></div><div class="treatment-text"><strong>Chlorothalonil 75% WP</strong> — 2g/L every 7 days, full canopy coverage.</div></div>
+            </div>
+
+            <!-- Prevention Tips -->
+            <div class="result-section-title mt-3">🛡️ Prevention Tips</div>
+            <div id="prevention-list">
+              <div class="treatment-item"><div class="treatment-dot" style="background:var(--amber)"></div><div class="treatment-text">Rotate crops — avoid same field for 2+ years.</div></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions-grid mt-4">
+              <button class="btn-action result-action-btn" onclick="downloadReport()">📄 Download Report</button>
+              <button class="btn-action result-action-btn" onclick="shareResult()">📤 Share Result</button>
+              <button class="btn-action result-action-btn secondary" onclick="newScan()">🔄 New Scan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state for results column -->
+        <div class="result-empty-state" id="result-empty-state">
+          <div class="res-empty-icon">🌿</div>
+          <div class="res-empty-title">Ready to Diagnose</div>
+          <div class="res-empty-desc">Select your crop and upload a leaf photo. Our AI will analyze it using a dedicated ResNet-50 model trained specifically for that crop.</div>
+          <div class="model-info-grid">
+            <div class="model-info-item">
+              <div class="mii-crop">🍎 Apple</div>
+              <div class="mii-classes">4 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🌽 Corn</div>
+              <div class="mii-classes">4 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🍇 Grape</div>
+              <div class="mii-classes">4 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🫑 Pepper</div>
+              <div class="mii-classes">2 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🥔 Potato</div>
+              <div class="mii-classes">3 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🍓 Strawberry</div>
+              <div class="mii-classes">2 diseases</div>
+            </div>
+            <div class="model-info-item">
+              <div class="mii-crop">🍅 Tomato</div>
+              <div class="mii-classes">10 diseases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-diagnose -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: WEATHER
+     ══════════════════════════════════════════ -->
+<div id="page-weather" class="page">
+  <div class="page-hero weather-page-hero">
+    <div class="page-inner">
+      <div class="page-tag" style="color:var(--mint)">🌦️ Live Weather Broadcasting</div>
+      <h1 class="page-hero-title" style="color:var(--cream)">Real-Time Farm<br>Weather Intelligence</h1>
+      <p class="page-hero-sub" style="color:rgba(245,240,232,0.65)">Hyper-local 7-day IMD forecasts for every Indian state, district, and rural area. Crop disease risk alerts. Free.</p>
+    </div>
+  </div>
+
+  <div class="weather-page-body">
+    <div class="page-inner">
+
+      <!-- State selector for all India -->
+      <div class="india-state-grid">
+        <div class="isg-label">📍 Select Your State / Region</div>
+        <div class="india-states-row" id="india-states-row">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Location search -->
+      <div class="weather-search-bar">
+        <span class="wx-search-pin">📍</span>
+        <input type="text" id="wx-location-input" class="wx-search-input" placeholder="Enter village, tehsil, district or city name…" onkeydown="if(event.key==='Enter')fetchWeather()" />
+        <button class="wx-search-btn" onclick="fetchWeather()">Get Forecast</button>
+      </div>
+
+      <!-- API source info -->
+      <div class="api-source-bar">
+        <span class="api-src-dot"></span>
+        <span>Weather data from <strong>IMD Open Data API</strong> · market prices from <strong>data.gov.in AGMARKNET API</strong> · Updated every 30 min</span>
+        <a href="https://mausam.imd.gov.in" target="_blank" rel="noopener" class="api-src-link">IMD →</a>
+      </div>
+
+      <!-- Current card -->
+      <div class="wx-current-card">
+        <div class="wx-header-row">
+          <div>
+            <div class="wx-location-name" id="wx-location">Vidarbha, Maharashtra</div>
+            <div class="wx-updated" id="wx-updated">Updated: Today, 10:42 AM · Source: IMD / OpenWeather API</div>
+          </div>
+          <div class="wx-live-dot"><span></span> LIVE</div>
+        </div>
+        <div class="wx-body-row">
+          <div class="wx-main-info">
+            <div class="wx-big-icon" id="wx-icon">⛅</div>
+            <div class="wx-big-temp" id="wx-temp">31<span class="wx-unit">°C</span></div>
+            <div class="wx-condition" id="wx-condition">Partly Cloudy</div>
+            <div class="wx-feels" id="wx-feels">Feels like 34°C · Humidity 72%</div>
+          </div>
+          <div class="wx-metrics-grid">
+            <div class="wx-metric"><div class="wx-m-icon">💨</div><div class="wx-m-val" id="wx-wind">14 km/h NW</div><div class="wx-m-lbl">Wind</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">🌧️</div><div class="wx-m-val" id="wx-rain">62%</div><div class="wx-m-lbl">Rain Chance</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">👁️</div><div class="wx-m-val" id="wx-vis">8 km</div><div class="wx-m-lbl">Visibility</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">🌡️</div><div class="wx-m-val" id="wx-dew">22°C</div><div class="wx-m-lbl">Dew Point</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">☀️</div><div class="wx-m-val" id="wx-uv">UV 6 High</div><div class="wx-m-lbl">UV Index</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">🌅</div><div class="wx-m-val" id="wx-sun">6:12 / 18:44</div><div class="wx-m-lbl">Rise / Set</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">💧</div><div class="wx-m-val" id="wx-humidity">72%</div><div class="wx-m-lbl">Humidity</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">🌬️</div><div class="wx-m-val" id="wx-pressure">1008 hPa</div><div class="wx-m-lbl">Pressure</div></div>
+            <div class="wx-metric"><div class="wx-m-icon">🌫️</div><div class="wx-m-val" id="wx-aqi">AQI 42 Good</div><div class="wx-m-lbl">Air Quality</div></div>
+          </div>
+        </div>
+        <div class="wx-risk-alert" id="wx-alert">
+          <div class="wx-alert-icon">⚠️</div>
+          <div class="wx-alert-content">
+            <div class="wx-alert-title">High Disease Risk — Smith Period Active</div>
+            <div class="wx-alert-body" id="wx-alert-text">Humidity 72% + temp 31°C + 62% rain = Smith Period active. <strong>Potato and tomato farmers</strong>: apply Mancozeb 75% WP within 24 hours.</div>
+          </div>
+          <div class="wx-risk-badge" id="wx-risk-level">HIGH</div>
+        </div>
+      </div>
+
+      <!-- 7-day forecast -->
+      <div style="margin-top:28px">
+        <div class="wx-section-label">7-Day Outlook</div>
+        <div class="forecast-strip" id="forecast-strip"></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-3" style="margin-top:20px">
+        <div class="col-12 col-md-6">
+          <div class="wx-section-label">Today's Hourly Temperature (°C)</div>
+          <div class="hourly-chart" id="hourly-chart"></div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="wx-section-label">7-Day Rainfall Forecast (mm)</div>
+          <div class="rainfall-bars" id="rainfall-bars"></div>
+        </div>
+      </div>
+
+      <!-- Extended weather details (no Fungal Risk Index) -->
+      <div class="wx-extended-grid" style="margin-top:28px">
+        <div class="wx-ext-card">
+          <div class="wx-ext-icon">🌾</div>
+          <div class="wx-ext-title">Spray Window</div>
+          <div class="wx-ext-val" id="wx-spray">Tomorrow 6–9 AM</div>
+          <div class="wx-ext-sub">Wind &lt;8 km/h, No rain</div>
+        </div>
+        <div class="wx-ext-card">
+          <div class="wx-ext-icon">💦</div>
+          <div class="wx-ext-title">Irrigation Need</div>
+          <div class="wx-ext-val" id="wx-irrig">Moderate</div>
+          <div class="wx-ext-sub">ETo 4.2 mm/day</div>
+        </div>
+        <div class="wx-ext-card">
+          <div class="wx-ext-icon">🌱</div>
+          <div class="wx-ext-title">Growing Degree Days</div>
+          <div class="wx-ext-val" id="wx-gdd">GDD 18.4</div>
+          <div class="wx-ext-sub">Accumulated today</div>
+        </div>
+        <div class="wx-ext-card">
+          <div class="wx-ext-icon">🌧️</div>
+          <div class="wx-ext-title">Monthly Rainfall</div>
+          <div class="wx-ext-val" id="wx-monthly-rain">142 mm</div>
+          <div class="wx-ext-sub">+18% vs avg March</div>
+        </div>
+        <div class="wx-ext-card">
+          <div class="wx-ext-icon">❄️</div>
+          <div class="wx-ext-title">Frost Risk</div>
+          <div class="wx-ext-val wx-risk-ok" id="wx-frost">NONE — Safe</div>
+          <div class="wx-ext-sub">Min temp 21°C tonight</div>
+        </div>
+      </div>
+
+      <!-- Crop advisories -->
+      <div style="margin-top:28px">
+        <div class="wx-section-label">Crop-Specific Advisories</div>
+        <div class="advisories-grid">
+          <div class="advisory-card advisory-danger">
+            <div class="advisory-crop-name">🥔 Potato</div>
+            <div class="advisory-status-badge danger">🚨 Blight Alert</div>
+            <div class="advisory-detail">Smith Period active. Apply Mancozeb 2.5g/L immediately.</div>
+          </div>
+          <div class="advisory-card advisory-warning">
+            <div class="advisory-crop-name">🍅 Tomato</div>
+            <div class="advisory-status-badge warning">⚠️ Spray Window</div>
+            <div class="advisory-detail">Best spray tomorrow 06:00–09:00 AM. Avoid today — wind &gt;12 km/h.</div>
+          </div>
+          <div class="advisory-card advisory-ok">
+            <div class="advisory-crop-name">🌽 Corn</div>
+            <div class="advisory-status-badge ok">✅ Good Conditions</div>
+            <div class="advisory-detail">Irrigate 05:00–07:00 AM tomorrow. Monitor for Northern Leaf Blight.</div>
+          </div>
+          <div class="advisory-card advisory-ok">
+            <div class="advisory-crop-name">🌾 Rice</div>
+            <div class="advisory-status-badge ok">✅ Optimal Growth</div>
+            <div class="advisory-detail">Ideal tillering conditions. Monitor for blast at panicle initiation.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bulletins -->
+      <div style="margin-top:36px">
+        <div class="wx-section-label" style="color:var(--amber)">📢 IMD Bulletins</div>
+        <div class="bulletins-list">
+          <div class="bulletin-card bulletin-urgent">
+            <div class="bulletin-meta"><span class="bulletin-type urgent">🚨 IMD Yellow Alert</span><span class="bulletin-time">Today, 09:15 AM</span></div>
+            <div class="bulletin-title">Heavy Rainfall Warning — Vidarbha Region (Next 48h)</div>
+            <div class="bulletin-body">IMD has issued a Yellow Alert for heavy to very heavy rainfall (64–115 mm) across Vidarbha in the next 48 hours. Farmers are advised to delay harvesting and ensure field drainage channels are clear.</div>
+            <div class="bulletin-tags"><span class="btag">Rainfall</span><span class="btag">Cotton</span><span class="btag">Soybean</span></div>
+          </div>
+          <div class="bulletin-card">
+            <div class="bulletin-meta"><span class="bulletin-type advisory">📋 Agro Advisory</span><span class="bulletin-time">Yesterday, 06:00 AM</span></div>
+            <div class="bulletin-title">Late Blight Smith Period Active — Pune &amp; Nashik Districts</div>
+            <div class="bulletin-body">Potato and tomato growers: apply preventive fungicide within 24 hours. Mancozeb 75% WP at 2.5g/L or Metalaxyl-M + Mancozeb (Ridomil Gold) recommended.</div>
+            <div class="bulletin-tags"><span class="btag">Late Blight</span><span class="btag">Potato</span><span class="btag">Tomato</span></div>
+          </div>
+          <div class="bulletin-card">
+            <div class="bulletin-meta"><span class="bulletin-type forecast">🌤️ Weekly Outlook</span><span class="bulletin-time">Mar 7, 2026</span></div>
+            <div class="bulletin-title">7-Day Outlook: Showers Through Wednesday, Clearing Thursday</div>
+            <div class="bulletin-body">Optimal spray window for all crops: Thursday 06:00 AM – Saturday 10:00 AM. Night temperatures expected to drop to 18–20°C from Thursday.</div>
+            <div class="bulletin-tags"><span class="btag">7-Day</span><span class="btag">All Crops</span><span class="btag">Spray Window</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /page-weather -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: market PRICES
+     ══════════════════════════════════════════ -->
+<div id="page-market" class="page">
+  <div class="page-hero market-hero">
+    <div class="page-inner">
+      <div class="page-tag" style="color:var(--gold)">Live Market Prices</div>
+      <h1 class="page-hero-title" style="color:var(--cream)">Today's market Rates<br>Near You</h1>
+      <p class="page-hero-sub" style="color:rgba(245,240,232,0.6)">Live APMC rates via data.gov.in AGMARKNET API. MSP support prices. Price trends. Know before you sell.</p>
+    </div>
+  </div>
+  <div class="market-page-body">
+    <div class="page-inner">
+      <!-- API status bar -->
+      <div class="api-source-bar" style="margin-bottom:24px">
+        <span class="api-src-dot" id="market-api-dot"></span>
+        <span id="market-api-status">Connecting to data.gov.in AGMARKNET API…</span>
+        <a href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-market" target="_blank" rel="noopener" class="api-src-link">API Source →</a>
+      </div>
+      <div class="market-filters">
+        <select class="market-select" id="market-state" onchange="updateMandi()">
+          <option value="mh">Maharashtra</option>
+        </select>
+        <select class="market-select" id="market-district" onchange="updateMandi()">
+          <option value="nagpur">Nagpur</option>
+          <option value="pune">Pune</option>
+          <option value="nashik">Nashik</option>
+          <option value="amravati">Amravati</option>
+        </select>
+        <input type="text" id="market-search" class="market-search" placeholder="Search crop or market..." oninput="searchMarket(this.value)" />
+        <button class="btn-action" onclick="updateMandi()" style="margin-left:8px;">🔄 Refresh</button>
+        <div class="market-date">📅 <span id="market-date">March 8, 2026</span> · Live Rates</div>
+      </div>
+      <div class="market-summary-grid" id="market-summary-grid">
+        <div class="market-card"><div class="market-card-title">Top Gainer</div><div id="market-top-gainer">—</div></div>
+        <div class="market-card"><div class="market-card-title">Top Loser</div><div id="market-top-loser">—</div></div>
+        <div class="market-card"><div class="market-card-title">Average Modal</div><div id="market-average-modal">—</div></div>
+        <div class="market-card"><div class="market-card-title">Fastest Changing</div><div id="market-fast-changing">—</div></div>
+      </div>
+      <div class="msp-banner">
+        <div class="msp-icon">🏛️</div>
+        <div class="msp-content">
+          <div class="msp-title">Minimum Support Price (MSP) — Rabi 2025-26 · Government of India</div>
+          <div class="msp-prices">
+            <span class="msp-item">Wheat: <strong>₹2,275/qtl</strong></span>
+            <span class="msp-item">Gram: <strong>₹5,650/qtl</strong></span>
+            <span class="msp-item">Mustard: <strong>₹5,950/qtl</strong></span>
+            <span class="msp-item">Lentil: <strong>₹6,700/qtl</strong></span>
+            <span class="msp-item">Safflower: <strong>₹5,800/qtl</strong></span>
+          </div>
+        </div>
+        <div class="msp-badge">Govt Assured</div>
+      </div>
+      <div class="market-table-wrap" id="market-table-wrap">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th>Crop</th><th>market / Market</th><th>Modal Price</th>
+              <th>Min</th><th>Max</th><th>MSP</th><th>Trend</th><th>vs Yesterday</th>
+            </tr>
+          </thead>
+          <tbody id="market-tbody"></tbody>
+        </table>
+      </div>
+      <div class="market-note" id="market-note">* Prices in ₹ per quintal (100 kg). Data sourced from data.gov.in AGMARKNET API. Updated daily at 9 AM.</div>
+    </div>
+  </div>
+</div><!-- /page-market -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: FARM TOOLS
+     ══════════════════════════════════════════ -->
+<div id="page-tools" class="page">
+  <div class="page-hero tools-hero">
+    <div class="page-inner">
+      <div class="page-tag">Essential Farm Tools</div>
+      <h1 class="page-hero-title">Smart Tools for<br>Every Farmer</h1>
+      <p class="page-hero-sub">Crop calendar, soil checker, spray calculator, loan eligibility and more — all free.</p>
+    </div>
+  </div>
+  <div class="page-inner" style="padding-top:48px">
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">📅</div>
+        <div class="tool-title">Crop Calendar</div>
+        <div class="tool-desc">Sowing, fertilizing, harvesting schedule for major crops based on your region and season.</div>
+        <div class="tool-body">
+          <div class="calendar-select-row">
+            <select class="tool-select" onchange="updateCalendar(this.value)">
+              <option value="corn">🌽 Corn</option>
+              <option value="rice">🌾 Rice</option>
+              <option value="mango">🥭 Mango</option>
+              <option value="banana">🍌 Banana</option>
+            </select>
+          </div>
+          <div class="crop-calendar-grid" id="crop-calendar-grid">
+            <div class="cal-month done">Jun<div class="cal-act">Sow</div></div>
+            <div class="cal-month done">Jul<div class="cal-act">Irrigate</div></div>
+            <div class="cal-month done">Aug<div class="cal-act">Fertilize</div></div>
+            <div class="cal-month done">Sep<div class="cal-act">Spray</div></div>
+            <div class="cal-month active">Oct<div class="cal-act">Harvest</div></div>
+            <div class="cal-month">Nov<div class="cal-act">Land prep</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🌍</div>
+        <div class="tool-title">Soil Health Checker</div>
+        <div class="tool-desc">Enter soil test values for fertilizer recommendations and deficiency analysis.</div>
+        <div class="tool-body">
+          <div class="soil-inputs">
+            <div class="soil-row"><label>pH</label><input type="number" class="soil-input" id="soil-ph" placeholder="6.5" oninput="checkSoil()" /></div>
+            <div class="soil-row"><label>N (kg/ha)</label><input type="number" class="soil-input" id="soil-n" placeholder="180" oninput="checkSoil()" /></div>
+            <div class="soil-row"><label>P (kg/ha)</label><input type="number" class="soil-input" id="soil-p" placeholder="22" oninput="checkSoil()" /></div>
+            <div class="soil-row"><label>K (kg/ha)</label><input type="number" class="soil-input" id="soil-k" placeholder="180" oninput="checkSoil()" /></div>
+          </div>
+          <div class="soil-result" id="soil-result">Enter values to get recommendations</div>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🧮</div>
+        <div class="tool-title">Spray Dose Calculator</div>
+        <div class="tool-desc">Calculate exact pesticide/fungicide quantity needed for your field size.</div>
+        <div class="tool-body">
+          <div class="soil-inputs">
+            <div class="soil-row"><label>Field (acres)</label><input type="number" class="soil-input" id="calc-area" placeholder="2" oninput="calcDose()" /></div>
+            <div class="soil-row"><label>Dose per L</label><input type="number" class="soil-input" id="calc-dose" placeholder="2.5g" oninput="calcDose()" /></div>
+            <div class="soil-row"><label>Tank size (L)</label><input type="number" class="soil-input" id="calc-tank" placeholder="16" oninput="calcDose()" /></div>
+          </div>
+          <div class="soil-result" id="dose-result">Enter values above</div>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🏦</div>
+        <div class="tool-title">Crop Loan / KCC Calculator</div>
+        <div class="tool-desc">Check Kisan Credit Card loan eligibility and EMI for your crop and landholding.</div>
+        <div class="tool-body">
+          <div class="soil-inputs">
+            <div class="soil-row"><label>Land (acres)</label><input type="number" class="soil-input" id="loan-land" placeholder="5" oninput="calcLoan()" /></div>
+            <div class="soil-row"><label>Crop type</label>
+              <select class="soil-input" id="loan-crop" onchange="calcLoan()">
+                <option value="corn">Corn</option>
+                <option value="rice">Rice</option>
+                <option value="mango">Mango</option>
+                <option value="banana">Banana</option>
+              </select>
+            </div>
+          </div>
+          <div class="soil-result" id="loan-result">Enter land size to check eligibility</div>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">⚗️</div>
+        <div class="tool-title">Fertilizer Mixing Guide</div>
+        <div class="tool-desc">Know which fertilizers can be mixed safely and which combinations to avoid.</div>
+        <div class="tool-body">
+          <div class="mix-table">
+            <div class="mix-row header"><span>Combination</span><span>Safe?</span></div>
+            <div class="mix-row ok"><span>Urea + DAP</span><span class="mix-no">❌ Avoid</span></div>
+            <div class="mix-row ok"><span>DAP + MOP</span><span class="mix-yes">✅ Safe</span></div>
+            <div class="mix-row ok"><span>Urea + MOP</span><span class="mix-yes">✅ Safe</span></div>
+            <div class="mix-row ok"><span>SSP + Urea</span><span class="mix-no">❌ Avoid</span></div>
+            <div class="mix-row ok"><span>CAN + MOP</span><span class="mix-yes">✅ Safe</span></div>
+            <div class="mix-row ok"><span>NPK + Urea</span><span class="mix-yes">✅ Safe</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🌡️</div>
+        <div class="tool-title">Best Time to Spray Today</div>
+        <div class="tool-desc">Real-time spray suitability based on wind, humidity, and temperature conditions.</div>
+        <div class="tool-body">
+          <div class="spray-timeline">
+            <div class="spray-slot bad">5 AM<div class="spray-tag">Dew</div></div>
+            <div class="spray-slot good">6 AM<div class="spray-tag">✅ Ideal</div></div>
+            <div class="spray-slot good">7 AM<div class="spray-tag">✅ Ideal</div></div>
+            <div class="spray-slot good">8 AM<div class="spray-tag">✅ Best</div></div>
+            <div class="spray-slot ok">9 AM<div class="spray-tag">⚠️ OK</div></div>
+            <div class="spray-slot bad">10 AM<div class="spray-tag">Hot</div></div>
+            <div class="spray-slot bad">Noon<div class="spray-tag">Avoid</div></div>
+            <div class="spray-slot ok">4 PM<div class="spray-tag">⚠️ OK</div></div>
+            <div class="spray-slot good">5 PM<div class="spray-tag">✅ Good</div></div>
+            <div class="spray-slot bad">6 PM<div class="spray-tag">Dew</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-tools -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: IoT DEVICES
+     ══════════════════════════════════════════ -->
+<div id="page-iot" class="page">
+  <div class="page-hero iot-hero">
+    <div class="page-inner">
+      <div class="page-tag" style="color:var(--blue)">IoT Connectivity</div>
+      <h1 class="page-hero-title" style="color:var(--cream)">Connect Your<br>Farm Sensors</h1>
+      <p class="page-hero-sub">Link IoT modules via WiFi for real-time monitoring of soil moisture, temperature, and crop health.</p>
+    </div>
+  </div>
+
+  <div class="page-inner" style="padding-top:48px">
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="section-tag-sm">ESP32 Connection</div>
+        <div class="iot-connection-panel">
+          <div class="iot-status" id="iot-status">
+            <div class="iot-status-icon">📱</div>
+            <div class="iot-status-text">Ready to Connect</div>
+            <div class="iot-status-desc">Scan QR code on your ESP32 module</div>
+          </div>
+
+          <div class="iot-qr-section">
+            <div class="qr-scanner-container" id="qr-scanner-container" style="display:none">
+              <video id="qr-video" autoplay playsinline></video>
+              <canvas id="qr-canvas" style="display:none"></canvas>
+              <div class="qr-overlay">
+                <div class="qr-frame"></div>
+                <div class="qr-instructions">Position ESP32 QR code within the frame</div>
+              </div>
+            </div>
+            <div class="iot-controls">
+              <button class="btn-action" id="start-qr-btn" onclick="startQRScan()">📷 Scan QR Code</button>
+              <button class="btn-secondary" id="stop-qr-btn" onclick="stopQRScan()" style="display:none">⏹️ Stop Scan</button>
+              <div class="connection-status" id="connection-status"></div>
+            </div>
+          </div>
+
+          <div class="iot-device-list" id="iot-device-list" style="display:none">
+            <div class="device-list-header">Connected Devices:</div>
+            <div id="device-list"></div>
+          </div>
+        </div>
+
+        <div class="iot-diagnostic-integration" id="iot-diagnostic-integration" style="display:none">
+          <div class="section-tag-sm">Integrated Diagnostics</div>
+          <div class="diagnostic-card">
+            <div class="diagnostic-header">
+              <div class="diagnostic-icon">🔬📡</div>
+              <div class="diagnostic-title">AI + IoT Analysis</div>
+              <div class="diagnostic-desc">Combine image analysis with sensor data for comprehensive diagnosis</div>
+            </div>
+            <div class="diagnostic-actions">
+              <button class="btn-action" onclick="openIntegratedDiagnostic()">📷 Start Integrated Scan</button>
+              <button class="btn-secondary" onclick="viewSensorHistory()">📊 Sensor History</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="section-tag-sm">Device Setup</div>
+        <div class="iot-setup-panel">
+          <div class="setup-step">
+            <div class="setup-step-number">1</div>
+            <div class="setup-step-content">
+              <div class="setup-step-title">Power on IoT Module</div>
+              <div class="setup-step-desc">Ensure your ESP32/NodeMCU device is powered and in setup mode</div>
+            </div>
+          </div>
+
+          <div class="setup-step">
+            <div class="setup-step-number">2</div>
+            <div class="setup-step-content">
+              <div class="setup-step-title">Connect to WiFi</div>
+              <div class="setup-step-desc">Select your home/office WiFi network from the list above</div>
+            </div>
+          </div>
+
+          <div class="setup-step">
+            <div class="setup-step-number">3</div>
+            <div class="setup-step-content">
+              <div class="setup-step-title">Enter Credentials</div>
+              <div class="setup-step-desc">Provide device password and API endpoint for data transmission</div>
+            </div>
+          </div>
+
+          <div class="setup-step">
+            <div class="setup-step-number">4</div>
+            <div class="setup-step-content">
+              <div class="setup-step-title">Start Monitoring</div>
+              <div class="setup-step-desc">Real-time data will appear in your dashboard automatically</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="iot-sensor-preview">
+          <div class="sensor-card">
+            <div class="sensor-icon">🌡️</div>
+            <div class="sensor-name">Temperature</div>
+            <div class="sensor-value" id="temp-value">--°C</div>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-icon">💧</div>
+            <div class="sensor-name">Soil Moisture</div>
+            <div class="sensor-value" id="moisture-value">--%</div>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-icon">💡</div>
+            <div class="sensor-name">Light Level</div>
+            <div class="sensor-value" id="light-value">-- lux</div>
+          </div>
+        </div>
+
+        <div class="iot-disease-prediction" id="iot-disease-prediction" style="display:none">
+          <div class="section-tag-sm">AI Disease Prediction</div>
+          <div class="disease-prediction-card">
+            <div class="prediction-header">
+              <div class="prediction-icon">🔬</div>
+              <div class="prediction-info">
+                <div class="prediction-disease" id="iot-disease">Analyzing...</div>
+                <div class="prediction-confidence" id="iot-confidence">Based on sensor data</div>
+              </div>
+            </div>
+            <div class="prediction-details">
+              <div class="severity-indicator" id="iot-severity-row">
+                <div class="severity-dot"></div>
+                <div class="severity-text">ANALYZING</div>
+                <div class="severity-desc">Processing sensor data...</div>
+              </div>
+            </div>
+            <div class="prediction-actions">
+              <button class="btn-action" onclick="runDiseasePrediction()">🔄 Analyze Now</button>
+              <button class="btn-secondary" onclick="viewFullDiagnosis()">📋 View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-iot -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: GOVT SCHEMES
+     ══════════════════════════════════════════ -->
+<div id="page-schemes" class="page">
+  <div class="page-hero schemes-hero">
+    <div class="page-inner">
+      <div class="page-tag" style="color:var(--amber)">Government Schemes</div>
+      <h1 class="page-hero-title" style="color:var(--cream)">Free Benefits<br>You Deserve</h1>
+      <p class="page-hero-sub" style="color:rgba(245,240,232,0.6)">Central and state government schemes — subsidies, insurance, loans, and free services. Check your eligibility now.</p>
+    </div>
+  </div>
+  <div class="schemes-page-body">
+    <div class="page-inner">
+      <div class="schemes-grid">
+        <div class="scheme-card">
+          <div class="scheme-logo">🏛️</div>
+          <div class="scheme-name">PM-KISAN</div>
+          <div class="scheme-amount">₹6,000/year</div>
+          <div class="scheme-desc">Direct income support of ₹2,000 every 4 months for all landholding farmer families.</div>
+          <div class="scheme-eligibility">Eligible: All farmers with cultivable land</div>
+          <a href="https://pmkisan.gov.in" target="_blank" rel="noopener" class="scheme-btn">Check Status →</a>
+        </div>
+        <div class="scheme-card">
+          <div class="scheme-logo">🌱</div>
+          <div class="scheme-name">PM Fasal Bima Yojana</div>
+          <div class="scheme-amount">Up to 80% premium subsidy</div>
+          <div class="scheme-desc">Crop insurance against calamities, pests and diseases. Farmers pay only 2% premium for Kharif crops.</div>
+          <div class="scheme-eligibility">Eligible: All notified crop farmers</div>
+          <a href="https://pmfby.gov.in" target="_blank" rel="noopener" class="scheme-btn">Apply Now →</a>
+        </div>
+        <div class="scheme-card featured-scheme">
+          <div class="scheme-badge-free">FREE</div>
+          <div class="scheme-logo">💳</div>
+          <div class="scheme-name">Kisan Credit Card (KCC)</div>
+          <div class="scheme-amount">Up to ₹3 lakh @ 4% interest</div>
+          <div class="scheme-desc">Short-term credit for cultivation, post-harvest expenses, and allied activities.</div>
+          <div class="scheme-eligibility">Eligible: All farmers, sharecroppers, tenant farmers</div>
+          <a href="#" class="scheme-btn" onclick="alert('Contact nearest bank branch or CSC centre')">Apply at Bank →</a>
+        </div>
+        <div class="scheme-card">
+          <div class="scheme-logo">💧</div>
+          <div class="scheme-name">PM Krishi Sinchayee</div>
+          <div class="scheme-amount">55% subsidy on drip/sprinkler</div>
+          <div class="scheme-desc">Subsidy on micro-irrigation systems. More crop per drop.</div>
+          <div class="scheme-eligibility">Eligible: All farmer categories</div>
+          <a href="#" class="scheme-btn" onclick="alert('Apply at State Agriculture Department')">Get Subsidy →</a>
+        </div>
+        <div class="scheme-card">
+          <div class="scheme-logo">🔬</div>
+          <div class="scheme-name">Soil Health Card Scheme</div>
+          <div class="scheme-amount">FREE soil testing</div>
+          <div class="scheme-desc">Free soil testing every 2 years with crop-wise fertilizer recommendations.</div>
+          <div class="scheme-eligibility">Eligible: All farmers</div>
+          <a href="#" class="scheme-btn" onclick="alert('Visit nearest Krishi Vigyan Kendra')">Get Free Test →</a>
+        </div>
+        <div class="scheme-card">
+          <div class="scheme-logo">🚜</div>
+          <div class="scheme-name">Farm Mechanization Scheme</div>
+          <div class="scheme-amount">40–50% subsidy on machinery</div>
+          <div class="scheme-desc">Subsidies on tractors, power tillers, harvesters, and other farm machinery.</div>
+          <div class="scheme-eligibility">Eligible: Small &amp; marginal farmers (priority)</div>
+          <a href="#" class="scheme-btn" onclick="alert('Apply at district agriculture office')">Check Subsidy →</a>
+        </div>
+      </div>
+      <div class="helpline-grid" style="margin-top:48px">
+        <div class="wx-section-label" style="color:var(--amber);grid-column:1/-1">📞 Farmer Helplines — Free Calls</div>
+        <div class="helpline-card"><div class="helpline-num">1800-180-1551</div><div class="helpline-name">Kisan Call Centre</div><div class="helpline-time">Mon–Sat, 6 AM–10 PM</div><div class="helpline-lang">22 languages</div></div>
+        <div class="helpline-card"><div class="helpline-num">1551</div><div class="helpline-name">PM-KISAN Helpline</div><div class="helpline-time">Mon–Fri, 9 AM–6 PM</div><div class="helpline-lang">Hindi, English</div></div>
+        <div class="helpline-card"><div class="helpline-num">14447</div><div class="helpline-name">Agri Insurance</div><div class="helpline-time">Mon–Sat, 9 AM–5 PM</div><div class="helpline-lang">Regional languages</div></div>
+        <div class="helpline-card"><div class="helpline-num">011-23382012</div><div class="helpline-name">ICAR Query</div><div class="helpline-time">Mon–Fri, 9:30–5:30 PM</div><div class="helpline-lang">Hindi, English</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-schemes -->
+
+<!-- Bootstrap Toast -->
+<div id="launch-toast" class="toast align-items-center border-0 position-fixed bottom-0 end-0 m-4" role="alert" style="background:var(--forest);color:var(--cream);border:1px solid rgba(94,171,122,0.3)!important;border-radius:14px;z-index:1060;font-family:'Inter',sans-serif;">
+  <div class="d-flex">
+    <div class="toast-body" style="font-size:14px;padding:16px 20px;">
+      🌿 <strong>AgriGuard v2.1</strong> — Multi-page experience + live market API + all India weather now live.
+    </div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+  </div>
+</div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script src="Bootstrap config.js"></script>
+<script src="App.js?v=3"></script>
+</body>
+</html>
