@@ -1,0 +1,9 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Local editor settings
+.vscode/
+
+# Large ML backup/output ZIP files (over GitHub's 100MB limit)
+ml models/*.zip
